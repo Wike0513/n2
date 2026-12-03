@@ -128,7 +128,7 @@ header .today{margin-top:8px;font-size:14px;opacity:.92}
     <button class="checkin off" id="checkinBtn" disabled>完成今日 2 个词库后可打卡</button>
   </div>
   <div class="section">
-    <h2>全部词库 <small>565 词 / 语法</small></h2>
+    <h2>全部词库 <small id="totalCnt"></small></h2>
     <div class="card" id="fileList"></div>
   </div>
   <div class="section">
@@ -284,7 +284,7 @@ function renderHome(){
   $('fileList').innerHTML=FILES.map(f=>{
     const total=fileWords(f.id).length,done=learned(f.id),zn=zanned(f.id);
     return `<div class="fileitem"><div class="dot"></div>
-      <div class="meta"><b>${f.name}</b><span>${done+zn}/${total} · 第${f.day}天计划</span></div>
+      <div class="meta"><b>${f.name}</b><span>${done+zn}/${total} · ${f.day?('第'+f.day+'天计划'):'补充词库·不参与打卡'}</span></div>
       <button class="btn pbtn" onclick="startLearn('${f.id}')">学习</button>
       <button class="btn ghost pbtn" onclick="startQuiz('${f.id}')">测验</button></div>`;
   }).join('');
@@ -295,6 +295,7 @@ function renderHome(){
   $('stWrong').textContent=wrongCnt;
   $('streakTxt').textContent='🔥 连续 '+streak()+' 天';
   const td=S.days[today()]||0;
+  $('totalCnt').textContent=W.length+' 词 / 语法';
   $('todayTxt').textContent='今天已背 '+td+' 个 · 共 '+W.length+' 个词条';
 }
 function streak(){
